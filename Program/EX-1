@@ -1,0 +1,17 @@
+student_list = [101, "Arun", "Engineering", "CSE", 85.5]
+
+print("Student Details Using List")
+print("Roll Number:", student_list[0])
+print("Name:", student_list[1])
+print("Department:", student_list[2])
+print("Branch:", student_list[3])
+print("Percentage:", student_list[4])
+
+student_tuple = (102, "Kumar", "Engineering", "ECE", 90.5)
+
+print("\nStudent Details Using Tuple")
+print("Roll Number:", student_tuple[0])
+print("Name:", student_tuple[1])
+print("Department:", student_tuple[2])
+print("Branch:", student_tuple[3])
+print("Percentage:", student_tuple[4])
