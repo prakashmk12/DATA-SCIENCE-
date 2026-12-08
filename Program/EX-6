@@ -1,0 +1,39 @@
+import pandas as pd
+
+d1 = pd.read_csv("data1.csv")
+d2 = pd.read_csv("data2.csv")
+
+print("First DataFrame:")
+print(d1)
+
+print("\nSecond DataFrame:")
+print(d2)
+
+d3 = pd.concat([d1, d2])
+
+print("\nCombined DataFrame:")
+print(d3)
+
+print("\nDuplicate Rows:")
+print(d3[d3.duplicated()])
+
+d3 = d3.drop_duplicates()
+
+d3.index = range(1, len(d3) + 1)
+
+print("\nDataFrame after removing duplicates:")
+print(d3)
+
+
+
+Name,Age,City
+Arun,20,Chennai
+Bala,21,Madurai
+Cathy,22,Trichy
+
+
+
+Name,Age,City
+Arun,20,Chennai
+David,23,Salem
+Bala,21,Madurai
