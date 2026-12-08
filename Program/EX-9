@@ -1,0 +1,44 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.datasets import load_iris
+from sklearn.cluster import AgglomerativeClustering
+from sklearn.metrics import adjusted_rand_score, confusion_matrix
+from sklearn.tree import DecisionTreeClassifier, export_text
+
+# 1. Load the Iris dataset
+iris = load_iris()
+X = iris.data
+y = iris.target
+features = iris.feature_names
+
+# 2. Perform Agglomerative Clustering (k=3)
+cluster = AgglomerativeClustering(n_clusters=3)
+labels = cluster.fit_predict(X)
+
+# 3. Evaluate clustering
+print("Adjusted Rand Index (ARI):", adjusted_rand_score(y, labels))
+
+print("\nConfusion Matrix (true labels vs clusters):")
+print(confusion_matrix(y, labels))
+
+# 4. Visualize clustering result
+plt.scatter(X[:, 0], X[:, 1], c=labels, cmap='viridis', s=70)
+
+plt.title("Agglomerative Clustering on Iris Dataset")
+plt.xlabel("Sepal Length (cm)")
+plt.ylabel("Sepal Width (cm)")
+
+plt.tight_layout()
+plt.show()
+
+# 5. Train a Decision Tree on original data
+dt = DecisionTreeClassifier(random_state=42, max_depth=3)
+dt.fit(X, y)
+
+# 6. Display results
+print("\nDecision Tree Training Accuracy:", dt.score(X, y))
+
+print("\nDecision Tree Rules:\n")
+print(export_text(dt, feature_names=features))
