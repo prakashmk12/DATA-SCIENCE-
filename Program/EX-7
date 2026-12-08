@@ -1,0 +1,32 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.datasets import load_iris
+
+iris = load_iris()
+
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+
+df['species'] = iris.target
+
+setosa = df[df['species'] == 0]
+
+avg = setosa.iloc[:, :-1].mean()
+
+print("Average values of Setosa:")
+print(avg)
+
+plt.figure(figsize=(8, 5))
+
+avg.plot(kind='bar',
+         color='skyblue',
+         edgecolor='black',
+         linewidth=2)
+
+plt.title("Average Features of Setosa Iris")
+plt.xlabel("Features")
+plt.ylabel("Average Value")
+plt.xticks(rotation=45)
+plt.tight_layout()
+
+plt.show()
