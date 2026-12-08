@@ -1,0 +1,25 @@
+RollNo,English,Maths,Science
+101,85,90,88
+102,78,82,80
+103,92,95,94
+104,80,85,83
+105,88,89,91
+
+
+import numpy as np
+
+data = np.loadtxt("marklist.csv",
+                  delimiter=",",
+                  skiprows=1)
+
+print("Marklist Data:")
+print(data)
+
+print("\nLength:", len(data))
+print("Dimensions:", data.ndim)
+print("Size:", data.size)
+print("Data Type:", data.dtype)
+print("Shape:", data.shape)
+
+print("\nArray Information:")
+np.info(data)
